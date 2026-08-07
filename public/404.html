@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>ScoreByMota</title>
+    <script>
+      // GitHub Pages no reescribe rutas: almacena la ruta y vuelve al índice,
+      // donde se restaura la URL original (ver index.html).
+      ;(function () {
+        try {
+          sessionStorage.setItem('scorebymota:redirect', location.href)
+        } catch (e) {}
+        var parts = location.pathname.split('/')
+        var base = parts.slice(0, 2).join('/')
+        location.replace(base || '/')
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>

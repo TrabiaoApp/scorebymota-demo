@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: verde deportivo premium */
+  --color-brand-50: #edfcf4;
+  --color-brand-100: #d3f8e4;
+  --color-brand-200: #aaf0cd;
+  --color-brand-300: #7ce7b8;
+  --color-brand-400: #3fd39a;
+  --color-brand-500: #16bc83;
+  --color-brand-600: #0c9668;
+  --color-brand-700: #0a7252;
+  --color-brand-800: #0b5b43;
+  --color-brand-900: #0a4b38;
+  --color-brand-950: #052b20;
+
+  /* Volt: acento energético */
+  --color-volt-300: #d9f99d;
+  --color-volt-400: #bef264;
+  --color-volt-500: #a3e635;
+
+  /* Surface: neutros oscuros premium */
+  --color-surface-950: #06080a;
+  --color-surface-900: #0b0e12;
+  --color-surface-850: #0f1318;
+  --color-surface-800: #151a21;
+  --color-surface-700: #1d242e;
+  --color-surface-600: #293340;
+  --color-surface-500: #3a4658;
+
+  /* Líneas y bordes */
+  --color-line: #1e2530;
+  --color-line-strong: #2b3441;
+
+  /* Radios premium */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Sombras */
+  --shadow-glow: 0 0 0 1px rgb(17 188 131 / 0.18), 0 8px 32px -8px rgb(17 188 131 / 0.45);
+  --shadow-panel: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 18px 48px -18px rgb(0 0 0 / 0.55);
+  --shadow-lift: 0 2px 8px -2px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.6);
+
+  /* Microanimaciones */
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-pulse-soft: pulse-soft 3.2s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-surface-950;
+    background-image: radial-gradient(1200px 640px at 82% -6%, rgb(17 188 131 / 0.07), transparent 62%),
+      radial-gradient(900px 520px at -8% 18%, rgb(17 188 131 / 0.05), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  body {
+    @apply bg-surface-950 font-sans text-zinc-200 antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-500/35 text-white;
+  }
+
+  /* Scrollbar premium */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-surface-600) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-surface-600;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    @apply bg-surface-500;
+  }
+}
+
+@layer utilities {
+  /* Texto deportivo con degradado */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-300 via-brand-400 to-volt-300 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-sport {
+    @apply bg-gradient-to-br from-white via-brand-100 to-volt-300 bg-clip-text text-transparent;
+  }
+
+  /* Textura de campo (grid sutil) */
+  .bg-sport-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* Rayas diagonales deportivas */
+  .bg-sport-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(255 255 255 / 0.05) 0 6px,
+      transparent 6px 16px
+    );
+  }
+
+  /* Línea de luz superior (hairline) para tarjetas premium */
+  .card-hairline::before {
+    content: "";
+    position: absolute;
+    inset-inline: 1rem;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(17 188 131 / 0.55) 40%, rgb(190 242 100 / 0.4) 60%, transparent);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .group:hover .card-highlight,
+  .card-hairline:hover::before {
+    opacity: 1;
+  }
+
+  /* Brillo deslizante (shine) al pasar el cursor */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-150%) skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-shine:hover::after {
+    transform: translateX(150%) skewX(-20deg);
+  }
+
+  /* Radiografía de profundidad al hacer hover en tarjetas */
+  .card-raised {
+    @apply transition-all duration-300;
+  }
+
+  .card-raised:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift), 0 0 0 1px rgb(17 188 131 / 0.08) inset;
+  }
+
+  /* Anillo de borde irradiante para tarjetas destacadas */
+  .ring-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after {
+    display: none;
+  }
+  .card-raised {
+    transition: none;
+  }
+  .card-raised:hover {
+    transform: none;
+  }
+}
